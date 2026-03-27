@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Steel Weight and Price Calculator - Calculate the weight and estimated price of steel bars based on thickness and quantity.">
+    <title>Steel Weight and Price Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="container">
+        <div class="card">
+            <header class="card-header">
+                <div class="header-top">
+                    <h1>Steel Weight and Price Calculator</h1>
+                    <div class="header-controls">
+                        <button type="button" class="btn-icon btn-help" id="helpBtn"
+                            title="Show shortcuts (?)">?</button>
+                    </div>
+                </div>
+            </header>
+
+            <form class="calculator-form" id="calculatorForm">
+                <div class="form-grid" id="formGrid"></div>
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-reset" title="Reset all fields (R)">Reset</button>
+                </div>
+            </form>
+
+            <div class="total-result">
+                <div class="result-section">
+                    <div class="result-label-text">Total Weight</div>
+                    <div class="total-value">
+                        <span id="totalWeight">0</span><span class="unit">kg</span>
+                    </div>
+                </div>
+                <div class="result-section">
+                    <div class="result-label-text">Estimated Price</div>
+                    <div class="total-value">
+                        <span class="currency-symbol">₹</span><span id="totalPrice">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Shortcuts Modal -->
+    <div class="modal" id="shortcutsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Keyboard Shortcuts</h2>
+                <button type="button" class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-list">
+                    <div class="shortcut-item">
+                        <kbd>1-6</kbd>
+                        <span>Quick focus on bar size 1-6</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>R</kbd>
+                        <span>Reset all fields</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>?</kbd>
+                        <span>Show/hide shortcuts</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Esc</kbd>
+                        <span>Exit focused field</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shortcuts Tooltip (hover) -->
+    <div class="shortcuts-tooltip" id="shortcutsTooltip">
+        <div class="tooltip-item"><kbd>1-6</kbd> Focus</div>
+        <div class="tooltip-item"><kbd>R</kbd> Reset</div>
+        <div class="tooltip-item"><kbd>Esc</kbd> Exit</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
