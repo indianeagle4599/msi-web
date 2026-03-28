@@ -282,6 +282,9 @@ const elements = {
     helpBtn: document.getElementById('helpBtn'),
     modal: document.getElementById('shortcutsModal'),
     modalClose: document.getElementById('modalClose'),
+    dataInfoBtn: document.getElementById('dataNoticeBtn'),
+    dataModal: document.getElementById('dataModal'),
+    dataModalClose: document.getElementById('dataModalClose'),
     estimatesList: document.getElementById('estimatesList'),
     saveEstimateBtn: document.getElementById('saveEstimateBtn'),
     clearEstimatesBtn: document.getElementById('clearEstimatesBtn'),
@@ -771,22 +774,43 @@ function formatEstimateTimestamp(timestamp) {
 }
 
 function attachHelpListeners() {
+    const toggleModal = (modal, show) => {
+        if (!modal) return;
+        modal.classList.toggle('active', show);
+    };
+    const closeModal = (modal) => toggleModal(modal, false);
+
     if (elements.helpBtn) {
         elements.helpBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            elements.modal.classList.add('active');
+            toggleModal(elements.modal, true);
         });
     }
 
-    elements.modalClose.addEventListener('click', () => {
-        elements.modal.classList.remove('active');
-    });
+    if (elements.modalClose) {
+        elements.modalClose.addEventListener('click', () => closeModal(elements.modal));
+    }
+    if (elements.modal) {
+        elements.modal.addEventListener('click', (e) => {
+            if (e.target === elements.modal) {
+                closeModal(elements.modal);
+            }
+        });
+    }
 
-    elements.modal.addEventListener('click', (e) => {
-        if (e.target === elements.modal) {
-            elements.modal.classList.remove('active');
-        }
-    });
+    if (elements.dataInfoBtn && elements.dataModal) {
+        elements.dataInfoBtn.addEventListener('click', () => toggleModal(elements.dataModal, true));
+    }
+    if (elements.dataModalClose) {
+        elements.dataModalClose.addEventListener('click', () => closeModal(elements.dataModal));
+    }
+    if (elements.dataModal) {
+        elements.dataModal.addEventListener('click', (e) => {
+            if (e.target === elements.dataModal) {
+                closeModal(elements.dataModal);
+            }
+        });
+    }
 
     document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase();
@@ -833,7 +857,8 @@ function attachHelpListeners() {
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            elements.modal.classList.remove('active');
+            closeModal(elements.modal);
+            closeModal(elements.dataModal);
         }
     });
 }

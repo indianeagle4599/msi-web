@@ -55,6 +55,11 @@
                             <p>Auto-draft every tweak and switch between customers without losing context.</p>
                         </div>
                     </div>
+                    <div class="data-disclaimer" role="status">
+                        <p>Quick saves are for <b>for short-term reference only</b>.</p>
+                        <button type="button" class="link-btn" id="dataNoticeBtn" aria-haspopup="dialog">Learn
+                            why</button>
+                    </div>
                     <div class="estimate-input-row">
                         <input type="text" id="estimateName" class="chip-input" placeholder="Customer or project name"
                             maxlength="40" aria-label="Estimate label">
@@ -99,6 +104,26 @@
                         <span>Exit focused field / close dialogs</span>
                     </li>
                 </ul>
+            </div>
+        </div>
+    </div>
+    <!-- Data Disclaimer Modal -->
+    <div class="modal" id="dataModal" aria-labelledby="dataModalTitle" role="dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="dataModalTitle">About saved data</h2>
+                <button type="button" class="modal-close" id="dataModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Quick saves and drafts stay entirely inside this browser using local cookies and storage. They are
+                    not encrypted, synced, or backed up on a server.</p>
+                <ul>
+                    <li>Only use this tool for short-lived estimates you can recreate.</li>
+                    <li>A browser reset, new device, or cleared cookies will erase the data.</li>
+                    <li>Never treat it as a CRM or long-term customer record.</li>
+                </ul>
+                <p class="muted-note">For long-lived customer history, export the numbers elsewhere or copy them into
+                    your official system.</p>
             </div>
         </div>
     </div>
