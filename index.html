@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Steel Weight and Price Calculator - Calculate the weight and estimated price of steel bars based on thickness and quantity.">
-    <title>Steel Weight and Price Calculator</title>
+        content="Steel Price Estimates - Calculate the weight and estimated price of steel bars based on thickness and quantity.">
+    <title>Steel Price Estimates</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -15,7 +15,7 @@
         <div class="card">
             <header class="card-header">
                 <div class="header-top">
-                    <h1>Steel Weight and Price Calculator</h1>
+                    <h1>Steel Price Estimates</h1>
                     <div class="header-controls">
                         <button type="button" class="btn-icon btn-help" id="helpBtn"
                             title="Show shortcuts (?)">?</button>
@@ -23,26 +23,48 @@
                 </div>
             </header>
 
-            <form class="calculator-form" id="calculatorForm">
-                <div class="form-grid" id="formGrid"></div>
-                <div class="form-actions">
-                    <button type="reset" class="btn btn-reset" title="Reset all fields (R)">Reset</button>
-                </div>
-            </form>
+            <div class="card-body">
+                <section class="panel calculator-panel">
+                    <form class="calculator-form" id="calculatorForm">
+                        <div class="form-grid" id="formGrid"></div>
+                        <div class="form-actions">
+                            <button type="reset" class="btn btn-reset" title="Reset all fields">Reset</button>
+                        </div>
+                    </form>
 
-            <div class="total-result">
-                <div class="result-section">
-                    <div class="result-label-text">Total Weight</div>
-                    <div class="total-value">
-                        <span id="totalWeight">0</span><span class="unit">kg</span>
+                    <div class="total-result">
+                        <div class="result-section">
+                            <div class="result-label-text">Total Weight</div>
+                            <div class="total-value">
+                                <span id="totalWeight">0</span><span class="unit">kg</span>
+                            </div>
+                        </div>
+                        <div class="result-section">
+                            <div class="result-label-text">Estimated Price</div>
+                            <div class="total-value">
+                                <span class="currency-symbol">₹</span><span id="totalPrice">0</span>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="result-section">
-                    <div class="result-label-text">Estimated Price</div>
-                    <div class="total-value">
-                        <span class="currency-symbol">₹</span><span id="totalPrice">0</span>
+                </section>
+
+                <aside class="panel estimates-panel" aria-labelledby="estimatesHeading">
+                    <div class="estimates-panel-header">
+                        <div>
+                            <h2 id="estimatesHeading">Quick Save &amp; Drafts</h2>
+                            <p>Auto-draft every tweak and switch between customers without losing context.</p>
+                        </div>
                     </div>
-                </div>
+                    <div class="estimate-input-row">
+                        <input type="text" id="estimateName" class="chip-input" placeholder="Customer or project name"
+                            maxlength="40" aria-label="Estimate label">
+                        <button type="button" class="btn btn-primary" id="saveEstimateBtn"
+                            title="Quick save current estimate">Quick Save</button>
+                        <button type="button" class="btn btn-ghost" id="clearEstimatesBtn" title="Clear saved estimates"
+                            disabled>Clear</button>
+                    </div>
+                    <div class="estimates-list" id="estimatesList" aria-live="polite"></div>
+                </aside>
             </div>
         </div>
     </main>
@@ -55,36 +77,33 @@
                 <button type="button" class="modal-close" id="modalClose">&times;</button>
             </div>
             <div class="modal-body">
-                <div class="shortcuts-list">
-                    <div class="shortcut-item">
+                <ul class="shortcuts-list">
+                    <li class="shortcut-item">
                         <kbd>1-6</kbd>
-                        <span>Quick focus on bar size 1-6</span>
-                    </div>
-                    <div class="shortcut-item">
-                        <kbd>R</kbd>
+                        <span>Quick focus on bar size inputs</span>
+                    </li>
+                    <li class="shortcut-item">
+                        <kbd data-shortcut-label="reset">Ctrl + R</kbd>
                         <span>Reset all fields</span>
-                    </div>
-                    <div class="shortcut-item">
+                    </li>
+                    <li class="shortcut-item">
+                        <kbd data-shortcut-label="save">Ctrl + S</kbd>
+                        <span>Quick save current estimate</span>
+                    </li>
+                    <li class="shortcut-item">
                         <kbd>?</kbd>
                         <span>Show/hide shortcuts</span>
-                    </div>
-                    <div class="shortcut-item">
+                    </li>
+                    <li class="shortcut-item">
                         <kbd>Esc</kbd>
-                        <span>Exit focused field</span>
-                    </div>
-                </div>
+                        <span>Exit focused field / close dialogs</span>
+                    </li>
+                </ul>
             </div>
         </div>
     </div>
 
-    <!-- Shortcuts Tooltip (hover) -->
-    <div class="shortcuts-tooltip" id="shortcutsTooltip">
-        <div class="tooltip-item"><kbd>1-6</kbd> Focus</div>
-        <div class="tooltip-item"><kbd>R</kbd> Reset</div>
-        <div class="tooltip-item"><kbd>Esc</kbd> Exit</div>
-    </div>
-
-    <script src="script.js"></script>
+    <script src="scripts/script.js"></script>
 </body>
 
 </html>
