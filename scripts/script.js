@@ -12,7 +12,8 @@ const STEEL_DATA = [
     { size: '12mm', weightPerRod: 10.20, weightPerBundle: 51.00 },
     { size: '16mm', weightPerRod: 18.33, weightPerBundle: 55.00 },
     { size: '20mm', weightPerRod: 29.15, weightPerBundle: 58.30 },
-    { size: '25mm', weightPerRod: 45.50, weightPerBundle: 45.50 }
+    { size: '25mm', weightPerRod: 45.50, weightPerBundle: 45.50 },
+    { size: '32mm', weightPerRod: 75.90, weightPerBundle: 75.90 }
 ];
 
 const MAX_ESTIMATES = 6;
@@ -378,7 +379,7 @@ function renderFormFields() {
     });
 
     const priceGroup = document.createElement('div');
-    priceGroup.className = 'form-group';
+    priceGroup.className = 'form-group form-group--full';
     priceGroup.innerHTML = `
         <label for="pricePerKg">Price per kg:</label>
         <input
@@ -393,7 +394,7 @@ function renderFormFields() {
     elements.formGrid.appendChild(priceGroup);
 
     const productGroup = document.createElement('div');
-    productGroup.className = 'form-group';
+    productGroup.className = 'form-group form-group--full';
     productGroup.innerHTML = `
         <label for="productName">Product name:</label>
         <input
